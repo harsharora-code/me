@@ -2,21 +2,37 @@ import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
+import { OpenSourceContributions } from "@/components/open-source-contributions";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import Markdown from "react-markdown";
 import { GitHubCalendar } from "react-github-calendar";
 import { Separator } from "@radix-ui/react-separator";
 
 const BLUR_FADE_DELAY = 0.04;
 
+function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-6 flex w-full items-center">
+      <Separator decorative className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
+      <h2
+        id={id}
+        className="shrink-0 rounded-2xl bg-foreground px-4 py-2 text-sm font-medium text-background"
+      >
+        {children}
+      </h2>
+      <Separator decorative className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
+    </div>
+  );
+}
+
 const SKILL_ICON_SLUGS: Record<string, string> = {
   JavaScript: "javascript",
   TypeScript: "typescript",
+  Go: "go",
   Java: "openjdk",
   React: "react",
   "Next.js": "nextdotjs",
@@ -77,9 +93,9 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="about">
+      <section id="about" aria-labelledby="about-heading">
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
+          <h2 id="about-heading" className="text-xl font-bold">About</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
@@ -88,10 +104,10 @@ export default function Page() {
         </BlurFade>
       </section>
      
-      <section id="education">
+      <section id="education" aria-labelledby="education-heading">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
+            <h2 id="education-heading" className="text-xl font-bold">Education</h2>
           </BlurFade>
           {DATA.education.map((education, id) => (
             <BlurFade
@@ -111,10 +127,10 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <section id="skills">
+      <section id="skills" aria-labelledby="skills-heading">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
+            <h2 id="skills-heading" className="text-xl font-bold mb-5">Skills</h2>
           </BlurFade>
           <div className="flex flex-col gap-5">
             {DATA.skills.map((group, id) => (
@@ -150,17 +166,15 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="projects">
+      <section id="projects" aria-labelledby="projects-heading">
         <div className="space-y-12 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
+            <SectionHeading id="projects-heading">My Projects</SectionHeading>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+                <h3 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   Check out my latest work
-                </h2>
+                </h3>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                   I&apos;ve worked on a variety of projects, from simple
                   websites to complex web applications. Here are a few of my
@@ -190,18 +204,10 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="github">
+      <section id="github" aria-labelledby="github-heading">
   <BlurFade delay={BLUR_FADE_DELAY * 15}>
-     <div className="mb-4">
-      <center>
-     <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-         Proof of Work
-     </div>
-     </center>
-     </div>
+    <SectionHeading id="github-heading">Open Source</SectionHeading>
   </BlurFade>
-
-  {/* <Separator> */}
 
   <BlurFade delay={BLUR_FADE_DELAY * 16}>
     <div className="mb-6 rounded-lg border bg-[#0a0a0a] p-4 text-zinc-400">
@@ -233,24 +239,25 @@ export default function Page() {
         />
       </div>
     </div>
-
-
-      {/* </Separator> */}
-    
   </BlurFade>
 </section>
 
-      <section id="hackathons">
+      <section id="open-source" aria-labelledby="open-source-heading">
+        <BlurFade delay={BLUR_FADE_DELAY * 17}>
+          {/* <SectionHeading id="open-source-heading">Open Source</SectionHeading> */}
+          <OpenSourceContributions />
+        </BlurFade>
+      </section>
+
+      <section id="hackathons" aria-labelledby="hackathons-heading">
         <div className="space-y-12 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
+            <SectionHeading id="hackathons-heading">Hackathons</SectionHeading>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  Hackathons
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+                <h3 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   I like building things
-                </h2>
+                </h3>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                   During my time in university, I attended{" "}
                   {DATA.hackathons.length}+ hackathons. People from around the
@@ -283,26 +290,14 @@ export default function Page() {
           </BlurFade>
         </div>
       </section>
-  {/* <section id="github">
-  <BlurFade delay={BLUR_FADE_DELAY * 15}>
-    <h2 className="text-xl font-bold mb-4">GitHub Contributions</h2>
-  </BlurFade>
-
-  <BlurFade delay={BLUR_FADE_DELAY * 16}>
-    <GithubContributions />
-  </BlurFade>
-</section> */}
-    
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
+      <section id="contact" aria-labelledby="contact-heading">
+        <div className="grid w-full items-center gap-4 py-12 text-center">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
+            <SectionHeading id="contact-heading">Contact</SectionHeading>
             <div className="space-y-3">
-              <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+              <h3 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                 Get in Touch
-              </h2>
+              </h3>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                 Want to chat? Just shoot me a dm{" "}
                 <Link

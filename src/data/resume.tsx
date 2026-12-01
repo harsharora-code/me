@@ -25,7 +25,7 @@ export const DATA = {
   skills: [
     {
       category: "Languages",
-      items: ["JavaScript", "TypeScript", "Java"],
+      items: ["JavaScript", "TypeScript", "Go", "Java"],
     },
     {
       category: "Web Development",
@@ -83,6 +83,30 @@ export const DATA = {
     },
   },
 
+  openSource: [
+    {
+      name: "Google ADK-Go (Agent Development Kit)",
+      href: "https://github.com/google/adk-go",
+      logoUrl: "/google.svg",
+      description: "Go · Agent Runtimes, Stability & Security",
+      pullRequestsHref:
+        "https://github.com/google/adk-go/pulls?q=is%3Apr+is%3Amerged+author%3Aharsharora-code",
+      pullRequests: [
+        {
+          number: 2322,
+          title: "Skip nil parts in response events and input blob extraction",
+        },
+        {
+          number: 2394,
+          title: "Skip nil parts when converting events for Vertex AI storage",
+        },
+        {
+          number: 2571,
+          title: "Redact raw run errors in failed task status by default",
+        },
+      ],
+    },
+  ],
   work: [
    
   ],
