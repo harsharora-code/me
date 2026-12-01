@@ -38,7 +38,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "https://drive.google.com/file/d/16Z-ST-2BEZ4SDseJMPE1vxk4KVpVRg-G/view?usp=sharing", icon: FileText, label: "Resume" },
+    { href: "https://drive.google.com/file/d/17dMJ8oLicrURqTgai-1LZDF2S16ci7XA/view?usp=sharing", icon: FileText, label: "Resume" },
     
   ],
   contact: {
