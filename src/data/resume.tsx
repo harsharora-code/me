@@ -104,6 +104,10 @@ export const DATA = {
           number: 2571,
           title: "Redact raw run errors in failed task status by default",
         },
+        {
+          number: 2496,
+          title: "use configured UUID provider for A2A message ID",  
+        }
       ],
     },
   ],
