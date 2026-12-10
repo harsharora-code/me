@@ -33,12 +33,12 @@ export const DATA = {
     },
     {
       category: "Databases & Cloud",
-      items: ["PostgreSQL", "MongoDB", "Redis", "Docker", "AWS", "Nginx", "CI/CD"],
+      items: ["PostgreSQL", "MongoDB", "Redis", "Docker", "Kubernetes", "AWS", "Nginx", "CI/CD"],
     },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "https://drive.google.com/file/d/17dMJ8oLicrURqTgai-1LZDF2S16ci7XA/view?usp=sharing", icon: FileText, label: "Resume" },
+    { href: "https://drive.google.com/file/d/1C4Vt4w4vVT14D9VgLuZS9gAZ2_0QADsG/view?usp=sharing", icon: FileText, label: "Resume" },
     
   ],
   contact: {
