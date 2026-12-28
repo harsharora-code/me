@@ -86,6 +86,8 @@ export const DATA = {
   openSource: [
     {
       name: "Google ADK-Go (Agent Development Kit)",
+      repository: "google/adk-go",
+      author: "harsharora-code",
       href: "https://github.com/google/adk-go",
       logoUrl: "/google.svg",
       description: "Go · Agent Runtimes, Stability & Security",
@@ -107,7 +109,7 @@ export const DATA = {
         {
           number: 2496,
           title: "use configured UUID provider for A2A message ID",  
-        }
+        },
       ],
     },
   ],

@@ -14,6 +14,9 @@ import { Separator } from "@radix-ui/react-separator";
 
 const BLUR_FADE_DELAY = 0.04;
 
+// Retry contribution loading even if GitHub was unavailable during the build.
+export const revalidate = 3600;
+
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <div className="mb-6 flex w-full items-center">

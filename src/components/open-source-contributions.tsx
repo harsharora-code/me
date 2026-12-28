@@ -1,12 +1,31 @@
 import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { getMergedPullRequests } from "@/lib/github";
 import { GitMerge } from "lucide-react";
 
-export function OpenSourceContributions() {
+export async function OpenSourceContributions() {
+  const contributions = await Promise.all(
+    DATA.openSource.map(async (contribution) => {
+      try {
+        const merged = await getMergedPullRequests(
+          contribution.repository,
+          contribution.author
+        );
+        return { ...contribution, ...merged };
+      } catch {
+        console.warn(`Using saved contributions for ${contribution.repository}`);
+        return {
+          ...contribution,
+          totalCount: contribution.pullRequests.length,
+        };
+      }
+    })
+  );
+
   return (
     <div aria-label="Open source contributions" className="pt-6">
-      {DATA.openSource.map((contribution) => (
+      {contributions.map((contribution) => (
         <article
           key={contribution.href}
           className="relative ml-5 border-l pb-2 pl-9 sm:pl-14"
@@ -21,7 +40,7 @@ export function OpenSourceContributions() {
             />
           </div>
           <p className="mb-1 text-sm text-muted-foreground">
-            {contribution.pullRequests.length} Merged PRs
+            {contribution.totalCount} Merged PRs
           </p>
           <h3 className="text-base font-semibold tracking-tight sm:text-lg">
             <a
@@ -36,6 +55,14 @@ export function OpenSourceContributions() {
           <p className="mt-1 text-sm text-muted-foreground">
             {contribution.description}
           </p>
+          {contribution.totalCount === 0 && (
+            <p className="my-5 text-sm text-muted-foreground">No merged PRs yet.</p>
+          )}
+          {contribution.totalCount > contribution.pullRequests.length && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Showing the {contribution.pullRequests.length} most recently opened merged PRs.
+            </p>
+          )}
           <ul className="my-5 space-y-3">
             {contribution.pullRequests.map((pullRequest) => (
               <li key={pullRequest.number}>
@@ -68,7 +95,7 @@ export function OpenSourceContributions() {
               rel="noopener noreferrer"
             >
               <Icons.github className="size-4 shrink-0" aria-hidden="true" />
-              View all {contribution.pullRequests.length} PRs on GitHub
+              View all {contribution.totalCount} PRs on GitHub
             </a>
           </Button>
         </article>
